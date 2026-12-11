@@ -10,18 +10,6 @@ import java.util.Arrays;
 public enum Algorithm {
   /**
    * RSA Signature with SHA-256
-   */
-  RS256,
-  /**
-   * RSA Signature with SHA-384
-   */
-  RS384,
-  /**
-   * RSA Signature with SHA-512
-   */
-  RS512,
-  /**
-   * RSA Signature with SHA-256
    * Unlike RS256, the same JWT header and payload will generate a different signature each time.
    */
   PS256,
@@ -35,14 +23,6 @@ public enum Algorithm {
    * Unlike RS512, the same JWT header and payload will generate a different signature each time.
    */
   PS512,
-  /**
-   * Elliptic Curve Digital Signature Algorithm with SHA-256
-   */
-  ES256,
-  /**
-   * Elliptic Curve Digital Signature Algorithm with SHA-384
-   */
-  ES384,
   /**
    * Elliptic Curve Digital Signature Algorithm with SHA-512
    */
@@ -68,11 +48,11 @@ public enum Algorithm {
     /**
      * RSA Signature Algorithms
      */
-    RSA(RS256, RS384, RS512, PS256, PS384, PS512),
+    RSA(PS256, PS384, PS512),
     /**
      * Elliptic Curve Digital Signature Algorithms
      */
-    EC(ES256, ES384, ES512);
+    EC(ES512);
 
     /**
      * The algorithms contained in the family

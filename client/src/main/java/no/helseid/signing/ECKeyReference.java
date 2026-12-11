@@ -57,11 +57,7 @@ public final class ECKeyReference implements KeyReference {
    * @return the key size suited for the algorithm
    */
   private static int getKeySizeFromAlgorithm(Algorithm algorithm) {
-    if (Algorithm.ES256.equals(algorithm)) {
-      return 256;
-    } else if (Algorithm.ES384.equals(algorithm)) {
-      return 384;
-    } else if (Algorithm.ES512.equals(algorithm)) {
+    if (Algorithm.ES512.equals(algorithm)) {
       return 512;
     }
     throw new IllegalArgumentException("Unknown algorithm: " + algorithm);

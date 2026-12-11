@@ -11,26 +11,11 @@ class RSAKeyReferenceTest {
   @Test
   public void should_reject_algorithms_not_compatible_with_RSA() {
     try {
-      RSAKeyReference.generate(Algorithm.ES256);
+      RSAKeyReference.generate(Algorithm.ES512);
       fail();
     } catch (HelseIdException e) {
       assertEquals("Algorithm must be RSA compatible", e.getMessage());
     }
-  }
-
-  @Test
-  public void should_generate_with_RS256() throws HelseIdException {
-    RSAKeyReference.generate(Algorithm.RS256);
-  }
-
-  @Test
-  public void should_generate_with_RS384() throws HelseIdException {
-    RSAKeyReference.generate(Algorithm.RS384);
-  }
-
-  @Test
-  public void should_generate_with_RS512() throws HelseIdException {
-    RSAKeyReference.generate(Algorithm.RS512);
   }
 
   @Test

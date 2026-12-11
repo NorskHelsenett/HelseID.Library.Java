@@ -19,7 +19,7 @@ HelseID requires use of a signing key to do client authentication. The public ke
 import no.helseid.signing.JWKKeyReference;
 
 KeyReference myPrivateKeyReference = JWKKeyReference.parse("""
-  {"alg":"PS256","key_ops":["sign"],"kty":"RSA","d":"...","dp":"...","dq":"...","e":"...","n":"...","p":"...","q":"...","qi":"...","kid":"..."}
+  {"alg":"PS512","key_ops":["sign"],"kty":"RSA","d":"...","dp":"...","dq":"...","e":"...","n":"...","p":"...","q":"...","qi":"...","kid":"..."}
 """);
 ```
 

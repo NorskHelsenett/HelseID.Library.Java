@@ -80,11 +80,7 @@ public interface Util {
    * @throws HelseIdException if the algorithm does not have any matching curve
    */
   static Curve findCurveForAlgorithm(Algorithm algorithm) throws HelseIdException {
-    if (Algorithm.ES256.equals(algorithm)) {
-      return P_256;
-    } else if (Algorithm.ES384.equals(algorithm)) {
-      return P_384;
-    } else if (Algorithm.ES512.equals(algorithm)) {
+    if (Algorithm.ES512.equals(algorithm)) {
       return P_521;
     } else {
       throw new HelseIdException("Unsupported elliptic curve algorithm");

@@ -19,7 +19,7 @@ class JWKKeyReferenceTest {
   static {
     try {
       rsaKeyReference = RSAKeyReference.generate(Algorithm.PS256);
-      ecKeyReference = ECKeyReference.generate(Algorithm.ES256);
+      ecKeyReference = ECKeyReference.generate(Algorithm.ES512);
     } catch (HelseIdException e) {
       throw new RuntimeException(e);
     }

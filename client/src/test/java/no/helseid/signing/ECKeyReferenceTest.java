@@ -13,21 +13,11 @@ class ECKeyReferenceTest {
   @Test
   public void should_reject_algorithms_not_compatible_with_EC() {
     try {
-      ECKeyReference.generate(Algorithm.RS256);
+      ECKeyReference.generate(Algorithm.PS256);
       fail();
     } catch (HelseIdException e) {
       assertEquals("Algorithm must be compatible with elliptic curve", e.getMessage());
     }
-  }
-
-  @Test
-  public void should_generate_with_ES256() throws HelseIdException {
-    ECKeyReference.generate(Algorithm.ES256);
-  }
-
-  @Test
-  public void should_generate_with_ES384() throws HelseIdException {
-    ECKeyReference.generate(Algorithm.ES384);
   }
 
   @Test

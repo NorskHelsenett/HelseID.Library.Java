@@ -39,11 +39,11 @@ class UtilTest {
 
   @Test
   void createJWKFromKeyReference_should_accept_EC_algorithm() throws HelseIdException {
-    var reference = ECKeyReference.generate(Algorithm.ES256);
+    var reference = ECKeyReference.generate(Algorithm.ES512);
 
     JWK jwk = Util.createJWKFromKeyReference(reference);
     assertEquals(reference.getKeyId(), jwk.getKeyID());
-    assertEquals(JWSAlgorithm.ES256, jwk.getAlgorithm());
+    assertEquals(JWSAlgorithm.ES512, jwk.getAlgorithm());
     assertEquals(KeyType.EC, jwk.getKeyType());
     assertEquals(KeyUse.SIGNATURE, jwk.getKeyUse());
   }
@@ -87,12 +87,10 @@ class UtilTest {
 
   @Test
   void findCurveForAlgorithm_should_find_valid_curves_and_reject_invalid() throws HelseIdException {
-    assertEquals(Curve.P_256, Util.findCurveForAlgorithm(Algorithm.ES256));
-    assertEquals(Curve.P_384, Util.findCurveForAlgorithm(Algorithm.ES384));
     assertEquals(Curve.P_521, Util.findCurveForAlgorithm(Algorithm.ES512));
 
     try {
-      Util.findCurveForAlgorithm(Algorithm.RS256);
+      Util.findCurveForAlgorithm(Algorithm.PS256);
       fail();
     } catch (HelseIdException e) {
       assertEquals("Unsupported elliptic curve algorithm", e.getMessage());
